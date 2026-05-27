@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRB GEO Inclusivity Committee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary:        #5b4fcf;
+      --primary-mid:    #7c6fe0;
+      --primary-light:  #eeeaff;
+      --primary-xlight: #f6f4ff;
+      --accent:         #d6507a;
+      --text:           #111827;
+      --text-2:         #374151;
+      --muted:          #6b7280;
+      --muted-light:    #9ca3af;
+      --bg:             #f9f9fb;
+      --card:           #ffffff;
+      --border:         #ececf1;
+      --border-light:   #f3f2f8;
+      --radius:         14px;
+      --radius-sm:      8px;
+      --shadow-xs:      0 1px 3px rgba(0,0,0,0.05);
+      --shadow-sm:      0 2px 10px rgba(0,0,0,0.06);
+      --shadow-hover:   0 6px 20px rgba(91,79,207,0.13);
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─────────────────────────────────────────
+       HEADER HERO
+    ───────────────────────────────────────── */
+    header {
+      background: var(--card);
+      border-top: 3px solid transparent;
+      border-image: linear-gradient(90deg, var(--primary) 0%, var(--primary-mid) 60%, #a78bfa 100%) 1;
+      text-align: center;
+      padding: 4rem 1.5rem 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    header .eyebrow {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    header .tagline {
+      margin-top: 0.85rem;
+      font-size: 1rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* ─────────────────────────────────────────
+       ABOUT
+    ───────────────────────────────────────── */
+    .about-section {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+    }
+    .about-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 2rem;
+    }
+    .about-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+      margin-bottom: 0.65rem;
+    }
+    .about-text {
+      font-size: 0.935rem;
+      color: var(--text-2);
+      line-height: 1.75;
+    }
+    .about-text strong { color: var(--text); font-weight: 600; }
+    .slack-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.1rem;
+      align-items: center;
+    }
+    .slack-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+      margin-right: 0.1rem;
+    }
+    .slack-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--primary-xlight);
+      border: 1px solid var(--primary-light);
+      border-radius: 6px;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--primary);
+      font-family: 'Inter', monospace;
+    }
+
+    /* ─────────────────────────────────────────
+       MEMBERS
+    ───────────────────────────────────────── */
+    .members-section {
+      background: var(--card);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border);
+    }
+    .members-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.75rem 2rem 2rem;
+    }
+    .members-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-top: 0.9rem;
+    }
+    .member-card {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+    }
+    .leads-col { padding-top: 0.1rem; }
+    .leads-col .about-label { margin-bottom: 0.9rem; }
+    .lead-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.55rem 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+    .lead-row:last-child { border-bottom: none; }
+    .avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+    .avatar.av-1 { background: linear-gradient(135deg, #5b4fcf, #7c6fe0); }
+    .avatar.av-2 { background: linear-gradient(135deg, #d6507a, #e07a9a); }
+    .avatar.av-3 { background: linear-gradient(135deg, #0891b2, #06b6d4); }
+    .avatar.av-4 { background: linear-gradient(135deg, #059669, #10b981); }
+    .avatar.av-5 { background: linear-gradient(135deg, #d97706, #f59e0b); }
+    .avatar.av-6 { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+    .lead-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .lead-role {
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 0.05rem;
+    }
+    .lead-badge {
+      display: inline-block;
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      background: var(--primary-xlight);
+      color: var(--primary);
+      border-radius: 4px;
+      padding: 0.1rem 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    /* ─────────────────────────────────────────
+       GOALS
+    ───────────────────────────────────────── */
+    .goals-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+    }
+    .section-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+      margin-bottom: 1.1rem;
+    }
+    .goals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 1rem;
+    }
+    .goal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.35rem;
+      box-shadow: var(--shadow-xs);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .goal-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+    .goal-icon-wrap {
+      width: 38px; height: 38px;
+      border-radius: 9px;
+      background: var(--primary-xlight);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 0.95rem;
+    }
+    .goal-card h4 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+    .goal-card p {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ─────────────────────────────────────────
+       DIVIDER
+    ───────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* ─────────────────────────────────────────
+       MONTH NAV — underline tab style
+    ───────────────────────────────────────── */
+    .nav-wrapper {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .nav-wrapper::-webkit-scrollbar { display: none; }
+    nav {
+      display: flex;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      min-width: max-content;
+    }
+    nav button {
+      position: relative;
+      padding: 1rem 1rem 0.9rem;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.83rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s;
+      outline: none;
+    }
+    nav button::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0.5rem;
+      right: 0.5rem;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px 2px 0 0;
+      transform: scaleX(0);
+      transition: transform 0.2s ease;
+    }
+    nav button:hover { color: var(--text); }
+    nav button.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    nav button.active::after { transform: scaleX(1); }
+
+    /* ─────────────────────────────────────────
+       EVENTS MAIN
+    ───────────────────────────────────────── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 5rem;
+    }
+    .month-section { display: none; }
+    .month-section.visible { display: block; }
+
+    .month-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 1.4rem;
+      letter-spacing: -0.02em;
+    }
+    .month-heading span {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    /* ── Event cards ── */
+    .event-list { display: flex; flex-direction: column; gap: 1rem; }
+
+    .event-card {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 1.25rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.4rem;
+      box-shadow: var(--shadow-xs);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .event-card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-1px);
+    }
+    .event-card.today {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(214, 80, 122, 0.09), var(--shadow-xs);
+    }
+
+    .event-date-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-xlight);
+      border-radius: var(--radius-sm);
+      padding: 0.5rem 0.25rem;
+      text-align: center;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+    .event-card.today .event-date-block {
+      background: #fdf1f5;
+    }
+    .event-date-block .eday {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.03em;
+    }
+    .event-card.today .event-date-block .eday { color: var(--accent); }
+    .event-date-block .edow {
+      font-size: 0.64rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted-light);
+    }
+
+    .event-body { min-width: 0; }
+    .today-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: var(--accent);
+      color: white;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.4rem;
+    }
+    .today-badge::before { content: '●'; font-size: 0.5rem; }
+
+    .event-body h3 {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+      line-height: 1.4;
+    }
+    .event-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+    .event-desc {
+      font-size: 0.875rem;
+      color: var(--text-2);
+      line-height: 1.65;
+    }
+    .event-desc strong { color: var(--text); font-weight: 600; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+    }
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      letter-spacing: 0.02em;
+    }
+    .tag-social    { background: #fdf1f5; color: #be185d; }
+    .tag-education { background: #eff6ff; color: #1d4ed8; }
+    .tag-workshop  { background: #f0fdf4; color: #166534; }
+    .tag-awareness { background: #fffbeb; color: #92400e; }
+    .tag-virtual   { background: #f5f3ff; color: #6d28d9; }
+    .tag-vto       { background: #ecfdf5; color: #065f46; }
+    .tag-erg       { background: #eff6ff; color: #1e40af; }
+
+    .event-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .event-link:hover { text-decoration: underline; }
+    .event-link::after { content: '→'; }
+
+    .empty-state {
+      text-align: center;
+      color: var(--muted-light);
+      padding: 3.5rem 1rem;
+      font-size: 0.88rem;
+      letter-spacing: 0.01em;
+    }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+      header h1 { font-size: 1.9rem; }
+      main, .goals-section, .about-inner { padding-left: 1.25rem; padding-right: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header>
+  <div class="eyebrow">GRB Geo Solutions · FY27</div>
+  <h1>Inclusivity Committee</h1>
+  <p class="tagline">Fostering diversity, inclusion, and community across the Geo Solutions team.</p>
+</header>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<div class="about-section">
+  <div class="about-inner">
+    <div class="about-label">About</div>
+    <p class="about-text">
+      The GRB GEO Inclusivity Committee is an initiative within <strong>GRB Geo Solutions</strong> focused on
+      diversity, inclusion, and community engagement. We run cultural programming, volunteer events, ERG
+      partnerships, and awareness campaigns throughout the year.
+    </p>
+    <div class="slack-row">
+      <span class="slack-label">Slack</span>
+      <span class="slack-chip">#grb-geo-ses-inclusivity</span>
+      <span class="slack-chip">#fy27-grbgeosolutions-all</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ MEMBERS ═══════════ -->
+<div class="members-section">
+  <div class="members-inner">
+    <div class="about-label">Committee Members</div>
+    <div class="members-grid">
+      <div class="member-card">
+        <div class="avatar av-4">MA</div>
+        <div>
+          <div class="lead-name">Megan Ahern</div>
+          <div class="lead-role">Manager, Solution Engineering</div>
+          <div class="lead-badge">Lead</div>
+        </div>
+      </div>
+      <div class="member-card">
+        <div class="avatar av-1">PK</div>
+        <div>
+          <div class="lead-name">Pavitra Kotecha</div>
+          <div class="lead-role">Account SE</div>
+          <div class="lead-badge">Co-Lead</div>
+        </div>
+      </div>
+      <div class="member-card">
+        <div class="avatar av-2">RP</div>
+        <div>
+          <div class="lead-name">Ria Panda</div>
+          <div class="lead-role">Associate, Account SE</div>
+          <div class="lead-badge">Co-Lead</div>
+        </div>
+      </div>
+      <div class="member-card">
+        <div class="avatar av-3">MH</div>
+        <div>
+          <div class="lead-name">Mariah Harper</div>
+          <div class="lead-role">Senior, Account SE</div>
+          <div class="lead-badge">Co-Lead</div>
+        </div>
+      </div>
+      <div class="member-card">
+        <div class="avatar av-5">MM</div>
+        <div>
+          <div class="lead-name">Michelle MacPherson</div>
+          <div class="lead-role">Senior, Account SE</div>
+          <div class="lead-badge">Co-Lead</div>
+        </div>
+      </div>
+      <div class="member-card">
+        <div class="avatar av-6">ST</div>
+        <div>
+          <div class="lead-name">Shruthi Thyagarajan</div>
+          <div class="lead-role">Senior, Account SE</div>
+          <div class="lead-badge">Co-Lead</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ GOALS ═══════════ -->
+<div class="goals-section">
+  <div class="section-label">FY27 Goals</div>
+  <div class="goals-grid">
+    <div class="goal-card">
+      <div class="goal-icon-wrap">📰</div>
+      <h4>Media Monthly</h4>
+      <p>Monthly cultural &amp; awareness posts in <code>#fy27-grbgeosolutions-all</code></p>
+    </div>
+    <div class="goal-card">
+      <div class="goal-icon-wrap">🌱</div>
+      <h4>VTO</h4>
+      <p>Volunteer opportunities via Benevity across all hubs</p>
+    </div>
+    <div class="goal-card">
+      <div class="goal-icon-wrap">🤝</div>
+      <h4>ERG Collaboration</h4>
+      <p>Joint programming with groups like WISE</p>
+    </div>
+    <div class="goal-card">
+      <div class="goal-icon-wrap">🎉</div>
+      <h4>Events</h4>
+      <p>Panels, film screenings, and social activities year-round</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ═══════════ MONTH NAV ═══════════ -->
+<div class="nav-wrapper">
+  <nav id="month-nav"></nav>
+</div>
+
+<!-- ═══════════ EVENTS ═══════════ -->
+<main>
+
+  <section class="month-section" data-month="january">
+    <h2 class="month-heading">January <span>2026</span></h2>
+    <div class="event-list">
+      <div class="empty-state">No events scheduled. Check back soon.</div>
+    </div>
+  </section>
+
+  <section class="month-section" data-month="february">
+    <h2 class="month-heading">February <span>2026</span></h2>
+    <div class="event-list">
+      <div class="empty-state">No events scheduled. Check back soon.</div>
+    </div>
+  </section>
+
+  <section class="month-section" data-month="march">
+    <h2 class="month-heading">March <span>2026</span></h2>
+    <div class="event-list">
+
+      <div class="event-card">
+        <div class="event-date-block">
+          <span class="eday">12</span>
+          <span class="edow">Thu</span>
+        </div>
+        <div class="event-body">
+          <h3>Engineering Success: Women in Solutions Panel</h3>
+          <div class="event-meta">March 12, 2026 &nbsp;·&nbsp; Co-hosted with WISE</div>
+          <div class="event-desc">
+            Hosted in honor of International Women's Day, featuring panelists including <strong>Patty Hager</strong>
+            and <strong>Amy Lin Loiacono</strong>. A joint event with the WISE ERG highlighting women's contributions
+            across the Solutions engineering org.
+          </div>
+          <div class="tags">
+            <span class="tag tag-erg">WISE Collab</span>
+            <span class="tag tag-awareness">Women's History</span>
+            <span class="tag tag-social">Panel</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="month-section" data-month="april">
+    <h2 class="month-heading">April <span>2026</span></h2>
+    <div class="event-list">
+
+      <div class="event-card">
+        <div class="event-date-block">
+          <span class="eday">21</span>
+          <span class="edow">Tue</span>
+        </div>
+        <div class="event-body">
+          <h3>Earth Day VTO — Hub Volunteer Events</h3>
+          <div class="event-meta">April 21–23, 2026 &nbsp;·&nbsp; SF · Chicago · NYC · Indianapolis · Atlanta · Toronto</div>
+          <div class="event-desc">
+            Hub-specific volunteer events organized around <strong>Neighborhood Forest</strong> plantings and
+            <strong>Free the Ocean</strong> crossword activities. Coordinated through Benevity across all team locations.
+          </div>
+          <div class="tags">
+            <span class="tag tag-vto">VTO</span>
+            <span class="tag tag-awareness">Earth Day</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="month-section" data-month="may">
+    <h2 class="month-heading">May <span>2026</span></h2>
+    <div class="event-list">
+
+      <div class="event-card">
+        <div class="event-date-block">
+          <span class="eday">01</span>
+          <span class="edow">Fri</span>
+        </div>
+        <div class="event-body">
+          <h3>Mental Health Awareness: Wellness Day</h3>
+          <div class="event-meta">May 1, 2026 &nbsp;·&nbsp; Mental Health Awareness Month</div>
+          <div class="event-desc">
+            Wellness Day programming plus a roundup of mental health and wellness benefit resources available
+            to team members throughout May.
+          </div>
+          <div class="tags">
+            <span class="tag tag-awareness">Mental Health</span>
+            <span class="tag tag-education">Resources</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="event-card today">
+        <div class="event-date-block">
+          <span class="eday">27</span>
+          <span class="edow">Wed</span>
+        </div>
+        <div class="event-body">
+          <div class="today-badge">Today &nbsp;·&nbsp; 2 PM EDT</div>
+          <h3>AAPI Heritage Month Film Screening — "The Silent Echo"</h3>
+          <div class="event-meta">May 27, 2026 &nbsp;·&nbsp; 2:00 PM EDT &nbsp;·&nbsp; AAPI Heritage Month</div>
+          <div class="event-desc">
+            Screening of <strong>"The Silent Echo"</strong> followed by a group discussion. Originally
+            scheduled May 25, rescheduled after the Memorial Day conflict.
+          </div>
+          <div class="tags">
+            <span class="tag tag-awareness">AAPI Heritage</span>
+            <span class="tag tag-social">Film &amp; Discussion</span>
+          </div>
+          <a class="event-link" href="https://meet.google.com/oka-yfhk-tsc" target="_blank">Join: meet.google.com/oka-yfhk-tsc</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="month-section" data-month="june">
+    <h2 class="month-heading">June <span>2026</span></h2>
+    <div class="event-list">
+      <div class="empty-state">No events scheduled yet. Check back soon.</div>
+    </div>
+  </section>
+
+  <section class="month-section" data-month="july">
+    <h2 class="month-heading">July <span>2026</span></h2>
+    <div class="event-list">
+      <div class="empty-state">No events scheduled yet. Check back soon.</div>
+    </div>
+  </section>
+
+  <section class="month-section" data-month="august">
+    <h2 class="month-heading">August <span>2026</span></h2>
+    <div class="event-list">
+      <div class="empty-state">No events scheduled yet. Check back soon.</div>
+    </div>
+  </section>
+
+  <section class="month-section" data-month="september">
+    <h2 class="month-heading">September <span>2026</span></h2>
+    <div class="event-list">
+      <div class="empty-state">No events scheduled yet. Check back soon.</div>
+    </div>
+  </section>
+
+  <section class="month-section" data-month="october">
+    <h2 class="month-heading">October <span>2026</span></h2>
+    <div class="event-list">
+      <div class="empty-state">No events scheduled yet. Check back soon.</div>
+    </div>
+  </section>
+
+  <section class="month-section" data-month="november">
+    <h2 class="month-heading">November <span>2026</span></h2>
+    <div class="event-list">
+      <div class="empty-state">No events scheduled yet. Check back soon.</div>
+    </div>
+  </section>
+
+  <section class="month-section" data-month="december">
+    <h2 class="month-heading">December <span>2026</span></h2>
+    <div class="event-list">
+      <div class="empty-state">No events scheduled yet. Check back soon.</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const MONTHS = [
+    "january","february","march","april","may","june",
+    "july","august","september","october","november","december"
+  ];
+  const LABELS = [
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
+  ];
+
+  const nav = document.getElementById("month-nav");
+  const sections = document.querySelectorAll(".month-section");
+
+  MONTHS.forEach((m, i) => {
+    const btn = document.createElement("button");
+    btn.textContent = LABELS[i];
+    btn.dataset.month = m;
+    btn.addEventListener("click", () => showMonth(m));
+    nav.appendChild(btn);
+  });
+
+  function showMonth(month) {
+    sections.forEach(s => s.classList.toggle("visible", s.dataset.month === month));
+    const active = nav.querySelector(`button[data-month="${month}"]`);
+    nav.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === active));
+    if (active) active.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+  }
+
+  showMonth(MONTHS[new Date().getMonth()]);
+</script>
+
+</body>
+</html>
